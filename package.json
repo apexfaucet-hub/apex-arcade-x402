@@ -1,0 +1,30 @@
+{
+  "name": "apex-arcade-x402",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Open-source consumer x402 web app & AI Boss Duel game: end-users trigger real $0.001-$0.05 x402 calls (120B LLMs, FLUX art, honeypot rug gates, Solana arb radar, Omega Gateway) via gasless Base USDC EIP-3009, 1-sig $0.10 Session Pass, $0.05 Trial, or $1 Card.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "keywords": [
+    "x402",
+    "ai-game",
+    "web3-game",
+    "base",
+    "usdc",
+    "eip-3009",
+    "crypto-alpha",
+    "rug-check",
+    "flux",
+    "llm",
+    "apex"
+  ],
+  "homepage": "https://apexfaucet.xyz/arcade/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apexfaucet-hub/apex-arcade-x402.git"
+  }
+}

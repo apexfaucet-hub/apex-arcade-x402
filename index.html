@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>APEX ARCADE — Live x402 AI Boss Duel, Alpha Rug Sniper &amp; Sub-Cent AI Studio</title>
+  <meta name="description" content="Play AI Boss Duel ($0.001/turn), snipe tokens with Honeypot Rug Gates &amp; Solana Arb Radar, generate FLUX HD art ($0.005), and clear 50,707 external x402 APIs — paid gaslessly via Base USDC EIP-3009, 1-sig $0.10 Pass, $0.05 Free Trial, or $1 Card. 100% Open Source (MIT).">
+  <link rel="canonical" href="https://apexfaucet.xyz/arcade/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=neon3">
+  <meta property="og:title" content="APEX ARCADE — Live x402 AI Game, Alpha Sniper &amp; Sub-Cent AI Studio">
+  <meta property="og:description" content="Every click fires a real $0.001–$0.01 x402 call. Zero-gas Base USDC, 1-sig $0.10 Pass (120 turns), $0.05 Free Trial, or $1 Card. Open-source MIT template.">
+  <meta property="og:url" content="https://apexfaucet.xyz/arcade/">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #07090f;
+      --bg2: #0d111a;
+      --card: #121724;
+      --card2: #182032;
+      --line: #253048;
+      --fg: #f3f6fc;
+      --muted: #93a1be;
+      --mint: #38f9a8;
+      --cyan: #38d9f9;
+      --gold: #f6c95b;
+      --red: #ff5c7a;
+      --violet: #a970ff;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background:
+        radial-gradient(900px 420px at 10% -5%, rgba(56,249,168,.11), transparent 60%),
+        radial-gradient(800px 380px at 90% 0%, rgba(56,217,249,.10), transparent 60%),
+        var(--bg);
+      color: var(--fg);
+      font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 18px 16px 88px; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border-radius: var(--radius);
+      background: rgba(18,23,36,.92); border: 1px solid var(--line);
+      backdrop-filter: blur(10px); position: sticky; top: 10px; z-index: 40;
+      box-shadow: 0 12px 32px rgba(0,0,0,.38);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: .04em; font-size: 1.05rem; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+    .pill-live {
+      font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      background: rgba(56,249,168,.14); color: var(--mint); border: 1px solid rgba(56,249,168,.35);
+      letter-spacing: .06em; text-transform: uppercase;
+    }
+    .wallet-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px; border: 0; font: 700 .86rem/1.1 inherit;
+      cursor: pointer; transition: transform .12s ease, opacity .15s ease, box-shadow .15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-mint { background: linear-gradient(135deg, #38f9a8, #19d88b); color: #05130d; box-shadow: 0 4px 16px rgba(56,249,168,.25); }
+    .btn-cyan { background: linear-gradient(135deg, #38d9f9, #1db4f0); color: #04131c; }
+    .btn-gold { background: linear-gradient(135deg, #f6c95b, #e8a735); color: #191003; }
+    .btn-red { background: linear-gradient(135deg, #ff5c7a, #e23658); color: #fff; }
+    .btn-violet { background: linear-gradient(135deg, #a970ff, #7d46f4); color: #fff; }
+    .btn-ghost { background: var(--card2); color: var(--fg); border: 1px solid var(--line); }
+    .btn-sm { padding: 6px 10px; font-size: .78rem; border-radius: 8px; }
+
+    /* Hero */
+    .hero { padding: 24px 4px 16px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 18px; align-items: center; }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+    h1 { margin: 0 0 8px; font-size: clamp(1.75rem, 3.6vw, 2.65rem); line-height: 1.08; letter-spacing: -.025em; }
+    .grad { background: linear-gradient(90deg, var(--mint), var(--cyan), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin: 0 0 14px; color: var(--muted); font-size: .98rem; max-width: 68ch; }
+    .kpi-mini { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kpi-box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .kpi-lbl { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    .kpi-val { font-size: 1.28rem; font-weight: 800; margin-top: 3px; }
+
+    /* Telemetry Strip */
+    .telemetry {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line);
+      margin-bottom: 16px; font-size: .84rem;
+    }
+    .tele-group { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .tele-item strong { color: var(--mint); }
+    .mode-switch { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
+    .mode-switch button {
+      border: 0; background: transparent; color: var(--muted); padding: 5px 10px; border-radius: 7px;
+      font: 700 .76rem inherit; cursor: pointer;
+    }
+    .mode-switch button.active { background: var(--card2); color: var(--fg); }
+
+    /* Key Bar */
+    .key-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+    .key-bar input { max-width: 300px; }
+
+    /* Inputs */
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--bg2); color: var(--fg); font: inherit; font-size: .9rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+    textarea { min-height: 76px; resize: vertical; }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab {
+      padding: 10px 16px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--card); color: var(--muted); font: 800 .9rem inherit; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, rgba(56,249,168,.16), rgba(56,217,249,.12));
+      color: var(--fg); border-color: var(--mint); box-shadow: 0 0 18px rgba(56,249,168,.14);
+    }
+    .price-tag { font-size: .72rem; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,.07); color: var(--gold); }
+
+    /* Panels & Grids */
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-main { display: grid; grid-template-columns: 1.55fr .95fr; gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .grid2, .grid-main { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 18px; margin-bottom: 16px;
+    }
+    .card h2, .card h3 { margin: 0 0 10px; font-size: 1.08rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .muted { color: var(--muted); font-size: .86rem; }
+
+    /* Arena Battle Stage */
+    .arena-stage {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center;
+      padding: 16px; border-radius: 13px;
+      background: radial-gradient(circle at 50% 0%, rgba(169,112,255,.15), rgba(7,9,15,.92));
+      border: 1px solid var(--line); margin-bottom: 14px; position: relative;
+    }
+    @media (max-width: 720px) { .arena-stage { grid-template-columns: 1fr; text-align: center; } }
+    .combatant { background: rgba(18,23,36,.85); border: 1px solid var(--line); border-radius: 12px; padding: 14px; position: relative; transition: transform .15s; }
+    .combatant.hit { animation: shake .35s ease; border-color: var(--red); }
+    .combatant.crit { animation: shake .45s ease; border-color: var(--gold); box-shadow: 0 0 24px rgba(246,201,91,.3); }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      45% { transform: translateX(7px); }
+      70% { transform: translateX(-4px); }
+    }
+    .avatar-box {
+      width: 96px; height: 96px; border-radius: 12px; overflow: hidden; margin-bottom: 10px;
+      background: linear-gradient(135deg, #1a243d, #0f1526); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center; font-size: 2.6rem;
+    }
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hp-wrap { height: 12px; border-radius: 999px; background: #0a0d15; border: 1px solid var(--line); overflow: hidden; margin: 8px 0 4px; }
+    .hp-fill { height: 100%; transition: width .4s ease; }
+    .hp-player { background: linear-gradient(90deg, #19d88b, #38f9a8); }
+    .hp-boss { background: linear-gradient(90deg, #ff5c7a, #ff9966); }
+    .vs-badge { font-size: 1.35rem; font-weight: 900; color: var(--gold); text-align: center; padding: 6px 10px; }
+    .battle-log {
+      background: #080b12; border: 1px solid var(--line); border-radius: 11px;
+      padding: 12px; max-height: 220px; overflow-y: auto; font-size: .86rem;
+    }
+    .log-line { padding: 6px 0; border-bottom: 1px solid rgba(37,48,72,.5); }
+    .log-line:last-child { border-bottom: 0; }
+    .dmg-pill { display: inline-block; padding: 1px 6px; border-radius: 5px; font-weight: 800; font-size: .75rem; margin-right: 6px; }
+    .dmg-p { background: rgba(56,249,168,.16); color: var(--mint); }
+    .dmg-b { background: rgba(255,92,122,.16); color: var(--red); }
+    .dmg-c { background: rgba(246,201,91,.22); color: var(--gold); }
+
+    /* Pills, Verdicts & Tables */
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+    .pill {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--bg2); color: var(--fg); font-size: .78rem; cursor: pointer;
+    }
+    .pill:hover { border-color: var(--mint); color: var(--mint); }
+    .verdict {
+      padding: 14px; border-radius: 12px; border: 1px solid var(--line); margin-top: 12px;
+      background: var(--bg2);
+    }
+    .v-badge { display: inline-block; padding: 4px 12px; border-radius: 8px; font-weight: 900; letter-spacing: .06em; font-size: 1rem; }
+    .v-GO { background: rgba(56,249,168,.18); color: var(--mint); border: 1px solid var(--mint); }
+    .v-WARN { background: rgba(246,201,91,.18); color: var(--gold); border: 1px solid var(--gold); }
+    .v-BLOCK { background: rgba(255,92,122,.2); color: var(--red); border: 1px solid var(--red); }
+
+    table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid rgba(37,48,72,.6); }
+    th { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    .tbl-wrap { overflow-x: auto; }
+
+    /* Chat & Studio */
+    .chat-box {
+      background: #080b12; border: 1px solid var(--line); border-radius: 11px;
+      padding: 12px; min-height: 220px; max-height: 360px; overflow-y: auto; margin-bottom: 10px;
+    }
+    .msg { padding: 8px 11px; border-radius: 10px; margin-bottom: 8px; white-space: pre-wrap; word-break: break-word; font-size: .88rem; }
+    .msg-u { background: rgba(56,217,249,.12); border: 1px solid rgba(56,217,249,.28); margin-left: 14%; }
+    .msg-a { background: rgba(56,249,168,.08); border: 1px solid rgba(56,249,168,.22); margin-right: 8%; }
+    .studio-img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; margin-top: 10px; }
+
+    /* Payment Rain & Toast */
+    .rain-list { max-height: 270px; overflow-y: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; }
+    .rain-item {
+      padding: 7px 9px; border-radius: 8px; background: var(--bg2); border: 1px solid var(--line);
+      margin-bottom: 6px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .rain-top { display: flex; justify-content: space-between; gap: 8px; }
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; z-index: 90; max-width: 390px;
+      padding: 12px 15px; border-radius: 11px; background: #141c2e; border: 1px solid var(--mint);
+      color: var(--fg); box-shadow: 0 12px 30px rgba(0,0,0,.5); font-size: .86rem; display: none;
+    }
+    .toast.err { border-color: var(--red); }
+    pre.code {
+      background: #070a11; border: 1px solid var(--line); border-radius: 10px;
+      padding: 11px 13px; overflow-x: auto; font: .8rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin: 8px 0; color: #c7f9e5;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .row > .grow { flex: 1 1 200px; }
+    .badge-chain { font-size: .68rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: rgba(56,249,168,.15); color: var(--mint); border: 1px solid rgba(56,249,168,.3); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Sticky Wallet & Payment Cockpit -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <a href="/" style="color:var(--fg);text-decoration:none;">APEX</a>
+        <span style="color:var(--mint);">ARCADE</span>
+        <span class="pill-live">Live x402</span>
+      </div>
+      <div class="wallet-actions">
+        <button id="btn-trial" class="btn btn-mint">🎁 Free Trial ($0.05 = 50 Turns)</button>
+        <button id="btn-connect" class="btn btn-cyan">🦊 Connect Base Wallet</button>
+        <button id="btn-pass-x402" class="btn btn-gold" title="1 gasless Base USDC signature -> 120 popup-free calls">⚡ 120 Turns ($0.10 USDC)</button>
+        <button id="btn-card" class="btn btn-ghost">💳 $1 Card Pass</button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <h1>Play, Snipe &amp; Create on <span class="grad">Sub-Cent x402</span></h1>
+        <p class="lead">
+          Every battle move, FLUX fighter portrait, honeypot rug check, Solana arb scan, and 120B AI chat triggers a <strong>real live x402 payment ($0.001–$0.05)</strong> — zero gas on Base USDC, 1-sig $0.10 Session Pass, $0.05 Free Trial, or $1 Card. <strong>100% open source (MIT): fork this app or run our OpenAI proxy.</strong>
+        </p>
+        <div class="row">
+          <a class="btn btn-ghost btn-sm" href="https://github.com/apexfaucet-hub/apex-arcade-x402" target="_blank" rel="noopener">⭐ Fork Frontend (MIT)</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/apexfaucet-hub/apex-x402" target="_blank" rel="noopener">📦 npm: apex-x402</a>
+          <a class="btn btn-ghost btn-sm" href="/omega/">⚡ Omega Gateway (50k APIs)</a>
+          <a class="btn btn-ghost btn-sm" href="/pass/">🔑 Manage API Pass</a>
+        </div>
+      </div>
+      <div class="kpi-mini">
+        <div class="kpi-box">
+          <div class="kpi-lbl">Global Arcade Plays</div>
+          <div class="kpi-val" id="k-plays">—</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Bosses Defeated</div>
+          <div class="kpi-val" id="k-kills" style="color:var(--gold);">—</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">On-Chain Verified</div>
+          <div class="kpi-val" id="k-onchain" style="color:var(--mint);">—</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">LLM / Search Price</div>
+          <div class="kpi-val" style="color:var(--cyan);">$0.001</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session Telemetry & Mode Switcher -->
+    <section class="telemetry">
+      <div class="tele-group">
+        <span class="tele-item">Pass: <strong id="st-pass">None</strong></span>
+        <span class="tele-item">Wallet: <strong id="st-wallet">Not connected</strong></span>
+        <span class="tele-item">Base USDC: <strong id="st-usdc">—</strong></span>
+        <span class="tele-item">Session Calls: <strong id="st-calls">0</strong> (<strong id="st-spent">$0.0000</strong>)</span>
+      </div>
+      <div class="row">
+        <div class="mode-switch" role="group" aria-label="Payment mode">
+          <button data-mode="auto" class="active">Auto</button>
+          <button data-mode="wallet" title="Sign gasless Base EIP-3009 on every click">Base x402</button>
+          <button data-mode="pass">Pass Key</button>
+        </div>
+        <button id="btn-toggle-key" class="btn btn-ghost btn-sm">Paste apx_ Key</button>
+      </div>
+    </section>
+
+    <div id="key-drawer" class="key-bar" style="display:none;">
+      <input id="input-key" type="password" placeholder="Paste your apx_... API Pass key">
+      <button id="btn-save-key" class="btn btn-mint btn-sm">Load Key</button>
+      <button id="btn-clear-key" class="btn btn-ghost btn-sm">Clear</button>
+      <span class="muted">Stored only in your browser localStorage. Never sent anywhere except apexfaucet.xyz.</span>
+    </div>
+
+    <!-- Main Feature Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="duel">⚔️ AI Boss Duel <span class="price-tag">$0.001/turn</span></button>
+      <button class="tab" data-tab="sniper">🎯 Alpha &amp; Rug Sniper <span class="price-tag">$0.001–$0.01</span></button>
+      <button class="tab" data-tab="studio">🎨 Sub-Cent AI Studio <span class="price-tag">$0.001 / $0.005</span></button>
+      <button class="tab" data-tab="omega">🚀 Gas Drop &amp; Omega <span class="price-tag">50,707 APIs</span></button>
+    </nav>
+
+    <div class="grid-main">
+      <!-- LEFT COLUMN: Active Mode Workspace -->
+      <div>
+        <!-- TAB 1: AI BOSS DUEL GAME -->
+        <section id="tab-duel" class="panel active">
+          <div class="card">
+            <h2>
+              <span>⚔️ AI Boss Duel Arena</span>
+              <span class="muted">Live `gpt-oss-120b` Referee · FLUX.2 Fighter Summon</span>
+            </h2>
+            <div class="row" style="margin-bottom:12px;">
+              <input id="f-name" class="grow" value="Neon Ronin" maxlength="24" placeholder="Your Fighter Name">
+              <select id="f-class" style="max-width:190px;">
+                <option value="Cyber Samurai">Cyber Samurai</option>
+                <option value="MEV Ninja">MEV Ninja</option>
+                <option value="Quantum Mage">Quantum Mage</option>
+                <option value="Liquidity Berserker">Liquidity Berserker</option>
+                <option value="x402 Gunslinger">x402 Gunslinger</option>
+              </select>
+              <select id="boss-select" style="max-width:220px;">
+                <option value="0">Lv.1 Gas Goblin (100 HP)</option>
+                <option value="1">Lv.2 Honeypot Hydra (140 HP)</option>
+                <option value="2">Lv.3 Sandwich MEV Titan (180 HP)</option>
+                <option value="3">Lv.4 Quantum Shor Reaper (220 HP)</option>
+                <option value="4">Lv.5 The 402 Leviathan (280 HP)</option>
+              </select>
+              <button id="btn-summon" class="btn btn-violet btn-sm">🎨 Summon Portrait ($0.005)</button>
+            </div>
+
+            <div class="arena-stage">
+              <div id="card-player" class="combatant">
+                <div class="avatar-box" id="player-avatar">🥷</div>
+                <strong id="player-title">Neon Ronin</strong>
+                <div class="muted" id="player-meta">Cyber Samurai · Streak: 0 · XP: 0</div>
+                <div class="hp-wrap"><div id="hp-player-bar" class="hp-fill hp-player" style="width:100%;"></div></div>
+                <div class="muted"><span id="hp-player-txt">100 / 100 HP</span></div>
+              </div>
+
+              <div class="vs-badge">VS</div>
+
+              <div id="card-boss" class="combatant">
+                <div class="avatar-box" id="boss-avatar">👹</div>
+                <strong id="boss-title">Lv.1 Gas Goblin</strong>
+                <div class="muted" id="boss-meta">Weak to Speed &amp; Precision</div>
+                <div class="hp-wrap"><div id="hp-boss-bar" class="hp-fill hp-boss" style="width:100%;"></div></div>
+                <div class="muted"><span id="hp-boss-txt">100 / 100 HP</span></div>
+              </div>
+            </div>
+
+            <div class="row" style="margin-bottom:10px;">
+              <button class="btn btn-mint move-btn" data-move="Precision Cyber Strike">⚡ Strike ($0.001)</button>
+              <button class="btn btn-cyan move-btn" data-move="Zero-Gas Counter Shield & Riposte">🛡️ Counter ($0.001)</button>
+              <button class="btn btn-gold move-btn" data-move="Post-Quantum ML-DSA-65 Overdrive">🔥 Overdrive ($0.001)</button>
+              <button id="btn-intel-buff" class="btn btn-violet btn-sm">🔍 Web Intel Crit Buff ($0.002)</button>
+              <button id="btn-reset-duel" class="btn btn-ghost btn-sm">↺ Reset HP</button>
+            </div>
+
+            <div class="row" style="margin-bottom:12px;">
+              <input id="custom-move" class="grow" placeholder="Or type ANY wild custom move (e.g. 'Drain the boss liquidity pool with a flashloan!')">
+              <button id="btn-custom-move" class="btn btn-red">Cast Custom Move ($0.001)</button>
+            </div>
+
+            <div id="battle-log" class="battle-log">
+              <div class="log-line muted">Arena ready. Grab the Free Trial ($0.05 = 50 turns) or connect your Base wallet, then strike!</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: ALPHA & RUG SNIPER -->
+        <section id="tab-sniper" class="panel">
+          <div class="card">
+            <h2>
+              <span>🛡️ Pre-Trade Honeypot &amp; Rug Gate</span>
+              <span class="price-tag">$0.01 · /api/x402/token-rug-gate</span>
+            </h2>
+            <div class="row">
+              <input id="rug-token" class="grow" value="0x940181a94A35A4569E4529A3CDfB74e38FD98631" placeholder="Paste Base 0x... or Solana mint address">
+              <select id="rug-chain" style="max-width:130px;">
+                <option value="base">Base</option>
+                <option value="solana">Solana</option>
+                <option value="">Auto</option>
+              </select>
+              <button id="btn-rug-scan" class="btn btn-mint">Scan Token ($0.01)</button>
+            </div>
+            <div class="pills">
+              <button class="pill rug-preset" data-chain="base" data-token="0x940181a94A35A4569E4529A3CDfB74e38FD98631">AERO (Base)</button>
+              <button class="pill rug-preset" data-chain="base" data-token="0x532f27101965dd16442E59d40670FaF5eBB142E4">BRETT (Base)</button>
+              <button class="pill rug-preset" data-chain="base" data-token="0x4ed4E862860beD51a9570b96d89aF5E1B0Efefed">DEGEN (Base)</button>
+              <button class="pill rug-preset" data-chain="solana" data-token="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP (Solana)</button>
+              <button class="pill rug-preset" data-chain="solana" data-token="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm">WIF (Solana)</button>
+            </div>
+            <div id="rug-out"></div>
+          </div>
+
+          <div class="card">
+            <h2>
+              <span>📈 Live Momentum Tape &amp; Solana Arb Radar</span>
+              <span class="price-tag">$0.003/scan</span>
+            </h2>
+            <div class="row" style="margin-bottom:10px;">
+              <select id="tape-chain" style="max-width:140px;">
+                <option value="all">All Chains</option>
+                <option value="solana">Solana</option>
+                <option value="base">Base</option>
+              </select>
+              <button id="btn-tape" class="btn btn-cyan">🔥 Momentum Tape ($0.003)</button>
+              <button id="btn-radar" class="btn btn-gold">⚡ Sol Arb Radar ($0.003)</button>
+              <button id="btn-prices" class="btn btn-ghost btn-sm">💰 BTC/ETH/SOL ($0.001)</button>
+              <button id="btn-news" class="btn btn-ghost btn-sm">📰 Crypto News ($0.001)</button>
+              <button id="btn-odds" class="btn btn-ghost btn-sm">🎲 Polymarket Odds ($0.003)</button>
+              <button id="btn-thesis" class="btn btn-violet btn-sm">🧠 AI Trade Thesis ($0.001)</button>
+            </div>
+            <div id="sniper-out" class="muted">Click any live feed above to fire a real sub-cent x402 alpha scan.</div>
+          </div>
+        </section>
+
+        <!-- TAB 3: SUB-CENT AI STUDIO -->
+        <section id="tab-studio" class="panel">
+          <div class="card">
+            <h2>
+              <span>🧠 120B Multi-Model AI Chat (No Subscription)</span>
+              <span class="price-tag">$0.001/call</span>
+            </h2>
+            <div class="row" style="margin-bottom:10px;">
+              <select id="ai-model" style="max-width:200px;">
+                <option value="gpt-oss-120b">gpt-oss-120b ($0.001)</option>
+                <option value="llama-3.3-70b">llama-3.3-70b ($0.001)</option>
+                <option value="qwen3-30b">qwen3-30b ($0.001)</option>
+                <option value="gpt-oss-20b">gpt-oss-20b ($0.001)</option>
+              </select>
+              <label class="row" style="font-size:.84rem;cursor:pointer;">
+                <input id="ai-ground" type="checkbox" style="width:auto;">
+                <span>🌐 Ground with Live Web Search (+$0.001)</span>
+              </label>
+              <button id="btn-ai-clear" class="btn btn-ghost btn-sm">Clear Chat</button>
+            </div>
+            <div id="ai-chat-box" class="chat-box">
+              <div class="msg msg-a">Ask anything — 50% cheaper than BlockRun, 10x cheaper than OpenAI subscriptions. Toggle Web Search to chain 2 live x402 calls.</div>
+            </div>
+            <div class="row">
+              <input id="ai-input" class="grow" placeholder="Ask gpt-oss-120b anything...">
+              <button id="btn-ai-send" class="btn btn-mint">Send ($0.001)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>
+              <span>🎨 FLUX.2 HD Image Studio</span>
+              <span class="price-tag">$0.005/image · /api/x402/image-generate</span>
+            </h2>
+            <div class="row" style="margin-bottom:10px;">
+              <input id="img-prompt" class="grow" value="cyberpunk samurai trader surrounded by glowing holographic orderbooks" placeholder="Describe your image...">
+              <select id="img-style" style="max-width:140px;">
+                <option value="cyberpunk">Cyberpunk</option>
+                <option value="photo">Photo</option>
+                <option value="anime">Anime</option>
+                <option value="3d">3D Render</option>
+                <option value="logo">Logo</option>
+                <option value="watercolor">Watercolor</option>
+              </select>
+              <select id="img-size" style="max-width:140px;">
+                <option value="square">Square 1:1</option>
+                <option value="landscape">Landscape</option>
+                <option value="portrait">Portrait</option>
+                <option value="wide">Wide Banner</option>
+              </select>
+              <button id="btn-img-gen" class="btn btn-violet">Generate ($0.005)</button>
+            </div>
+            <div id="img-out"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: GAS DROP & OMEGA GATEWAY -->
+        <section id="tab-omega" class="panel">
+          <div class="card">
+            <h2>
+              <span>⛽ Instant Native Gas Drop</span>
+              <span class="price-tag">$0.05 · /api/x402/send-gas (Wallet x402)</span>
+            </h2>
+            <p class="muted" style="margin-top:0;">Need native gas on Base, Solana, X1, or Arc right now? Pay $0.05 USDC via Base x402 (zero gas) and receive $0.03 native gas directly into your wallet.</p>
+            <div class="row">
+              <select id="gas-chain" style="max-width:140px;">
+                <option value="base">Base (ETH)</option>
+                <option value="solana">Solana (SOL)</option>
+                <option value="x1">X1 (XNT)</option>
+                <option value="arc">Arc (USDC)</option>
+              </select>
+              <input id="gas-to" class="grow" placeholder="Destination wallet (auto-fills when connected)">
+              <button id="btn-send-gas" class="btn btn-gold">Send Gas ($0.05)</button>
+            </div>
+            <div id="gas-out" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="card">
+            <h2>
+              <span>🌐 APEX Omega Gateway — Call Any of 50,707 External x402 APIs</span>
+              <span class="price-tag">Fondula v2 PQ Proof</span>
+            </h2>
+            <div class="pills">
+              <button class="pill omega-preset" data-method="GET" data-url="https://x402.ottoai.services/crypto-news">OttoAI Crypto News ($0.001)</button>
+              <button class="pill omega-preset" data-method="GET" data-url="https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools?query=aero&amp;network=base">CoinGecko Pools ($0.005)</button>
+              <button class="pill omega-preset" data-method="GET" data-url="https://blockrun.ai/api/v1/pm/polymarket/markets?limit=5">BlockRun Polymarket ($0.0085)</button>
+            </div>
+            <div class="row" style="margin-bottom:8px;">
+              <select id="om-method" style="max-width:100px;">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+              </select>
+              <input id="om-url" class="grow" value="https://x402.ottoai.services/crypto-news" placeholder="https://external-x402-seller.com/endpoint">
+              <button id="btn-om-quote" class="btn btn-ghost">Quote Free</button>
+              <button id="btn-om-pay" class="btn btn-mint">Execute via Omega</button>
+            </div>
+            <div id="om-out"></div>
+          </div>
+        </section>
+
+        <!-- Open-Source Developer Distribution Banner -->
+        <section class="card">
+          <h2>
+            <span>🛠️ 100% Open Source (MIT) — Run Our $0.001 OpenAI Proxy or Fork This App</span>
+          </h2>
+          <p class="muted" style="margin-top:0;">
+            Developers: point Cursor, Cline, Aider, Python <code>openai</code>, or Node at our local x402 proxy for <strong>$0.001/call 120B LLMs</strong>, or deploy your own fork of APEX Arcade in 10 seconds.
+          </p>
+          <pre class="code" id="dev-snippet"># 1. Claim $0.05 (50-call) free trial &amp; launch local OpenAI proxy (http://127.0.0.1:4020/v1)
+npx apex-x402 trial
+export APEX_API_KEY=apx_your_key   # or export APEX_EVM_PRIVATE_KEY=0x... for Base USDC
+npx apex-x402 proxy --port 4020
+
+# 2. Or fork &amp; self-host this entire x402 web app &amp; game (MIT):
+git clone https://github.com/apexfaucet-hub/apex-arcade-x402.git</pre>
+          <div class="row">
+            <button id="btn-copy-dev" class="btn btn-cyan btn-sm">📋 Copy Commands</button>
+            <a class="btn btn-ghost btn-sm" href="https://www.npmjs.com/package/apex-x402" target="_blank" rel="noopener">npm: apex-x402</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/apexfaucet-hub/apex-x402" target="_blank" rel="noopener">GitHub SDK</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/apexfaucet-hub/apex-arcade-x402" target="_blank" rel="noopener">GitHub Frontend</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Live Payment Rain + Global Leaderboard + Global Activity -->
+      <aside>
+        <div class="card">
+          <h2>
+            <span>💸 Your Live x402 Receipts</span>
+            <span class="muted" id="rain-count">0 calls</span>
+          </h2>
+          <div id="rain-list" class="rain-list">
+            <div class="muted">Every paid call you make appears here with real cost, latency, receipt ID, and BaseScan TX link.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>🏆 Global Arena Leaderboard</span>
+            <button id="btn-refresh-lb" class="btn btn-ghost btn-sm">↻</button>
+          </h2>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Fighter</th><th>XP</th><th>Bosses</th></tr>
+              </thead>
+              <tbody id="lb-body">
+                <tr><td colspan="4" class="muted">Loading live leaderboard...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span>⚡ Live Global Arcade Feed</span></h2>
+          <div id="global-feed" class="rain-list">
+            <div class="muted">Loading live activity...</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./arcade.js"></script>
+</body>
+</html>
