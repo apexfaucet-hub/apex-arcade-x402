@@ -868,7 +868,7 @@ $('btn-om-pay').addEventListener('click', async () => {
   }
 });
 
-// ---------- COPY & REFRESH ----------
+// ---------- COPY & CHALLENGE SHARE & REFRESH ----------
 $('btn-copy-dev').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText($('dev-snippet').textContent);
@@ -877,9 +877,59 @@ $('btn-copy-dev').addEventListener('click', async () => {
     showToast('Select and copy the snippet manually.', true);
   }
 });
+
+$('btn-share-duel').addEventListener('click', async () => {
+  const name = encodeURIComponent((($('f-name').value || 'Neon Ronin').trim()).slice(0, 24));
+  const bossIdx = Number(duelState.bossIdx || 0);
+  const link = `https://apexfaucet.xyz/arcade/?boss=${bossIdx}&challenger=${name}`;
+  try {
+    await navigator.clipboard.writeText(link);
+    showToast(`Challenge link copied! Send it to a friend to battle ${BOSSES[bossIdx].name}.`);
+  } catch {
+    showToast(`Share: ${link}`);
+  }
+});
+
 $('btn-refresh-lb').addEventListener('click', loadGlobalStats);
 
-// ---------- INIT ----------
+// ---------- INIT (Telegram Mini App + Deep Links) ----------
+(function initContext() {
+  try {
+    const tgApp = typeof window !== 'undefined' ? window.Telegram?.WebApp : null;
+    if (tgApp && tgApp.initData) {
+      try { tgApp.ready(); tgApp.expand(); } catch {}
+      const tgUser = tgApp.initDataUnsafe?.user;
+      const rawName = tgUser?.username || tgUser?.first_name || '';
+      const cleanName = String(rawName).replace(/[^a-zA-Z0-9 _.-]/g, '').trim().slice(0, 24);
+      if (cleanName && $('f-name').value.trim() === 'Neon Ronin') {
+        $('f-name').value = cleanName;
+      }
+    }
+
+    const qs = new URLSearchParams(location.search);
+    const bossParam = qs.get('boss');
+    if (bossParam !== null && /^[0-4]$/.test(bossParam)) {
+      duelState.bossIdx = Number(bossParam);
+      duelState.bossHp = BOSSES[duelState.bossIdx].maxHp;
+      $('boss-select').value = String(duelState.bossIdx);
+    }
+    const challenger = qs.get('challenger');
+    if (challenger) {
+      const safeChallenger = String(challenger).replace(/[<>&"'`]/g, '').trim().slice(0, 32);
+      if (safeChallenger) {
+        const banner = $('challenge-banner');
+        banner.style.display = 'flex';
+        banner.innerHTML = `<span>⚔️ <strong>${esc(safeChallenger)}</strong> challenged you to defeat <strong style="color:var(--gold);">${esc(BOSSES[duelState.bossIdx].name)}</strong> on APEX Arcade!</span>`;
+      }
+    }
+    const tabParam = qs.get('tab');
+    if (tabParam && ['duel', 'sniper', 'studio', 'omega'].includes(tabParam)) {
+      document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === tabParam));
+      document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${tabParam}`));
+    }
+  } catch {}
+})();
+
 renderDuel();
 renderAuthState(client.getState());
 if (client.passKey) client.refreshPassBalance();
