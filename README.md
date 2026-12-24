@@ -1,5 +1,7 @@
 # APEX Arcade — Open-Source x402 Web App & AI Boss Duel Game
 
+**Official site:** [APEX Faucet](https://apexfaucet.xyz/) — free APEX and USDC every 8 hours on X1, Arc and Solana, plus sub-cent x402 APIs for AI agents.
+
 **Play Live Now:** [https://apexfaucet.xyz/arcade/](https://apexfaucet.xyz/arcade/)  
 **SDK & OpenAI Drop-In Proxy (`npm`):** [`apex-x402`](https://www.npmjs.com/package/apex-x402) · [apexfaucet-hub/apex-x402](https://github.com/apexfaucet-hub/apex-x402)
 
